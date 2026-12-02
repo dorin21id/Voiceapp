@@ -1,0 +1,7 @@
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+faster-whisper==1.2.1
+sherpa-onnx==2.0.3
+numpy>=1.26,<3
+av==15.1.0  # faster-whisper 1.2.1 nu e compatibil cu av>=16

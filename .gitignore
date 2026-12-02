@@ -1,0 +1,8 @@
+data/
+models/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+server/diar/

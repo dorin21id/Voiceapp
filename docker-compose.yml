@@ -1,0 +1,24 @@
+services:
+  voiceapp:
+    build: ./server
+    image: voiceapp:latest
+    container_name: voiceapp
+    restart: unless-stopped
+    init: true
+    ports:
+      - "8765:8000"
+    volumes:
+      - ./data:/data        # înregistrări + transcrieri
+      - ./models:/models    # modelul Whisper (descărcat o singură dată)
+    environment:
+      TZ: Europe/Bucharest
+      # Model Whisper: large-v3-turbo (rapid, recomandat) sau large-v3 (puțin mai precis, ~2-3x mai lent)
+      WHISPER_MODEL: large-v3-turbo
+      # Minute fără activitate după care motorul se oprește singur (0 = niciodată)
+      IDLE_STOP_MINUTES: "10"
+      # Motorul pornește singur când primește o înregistrare
+      AUTO_START: "1"
+      # Fire de execuție CPU (0 = toate)
+      CPU_THREADS: "0"
+    # Limită de siguranță: containerul nu poate depăși 6 GB RAM
+    mem_limit: 6g
