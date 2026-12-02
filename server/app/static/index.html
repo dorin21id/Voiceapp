@@ -5,85 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Transcrieri">
-  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1015" media="(prefers-color-scheme: dark)">
   <title>Transcrieri</title>
+  <link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <header class="top">
-    <a href="/" class="brand" data-link>Transcrieri</a>
-    <button id="engine" class="engine" type="button" aria-live="polite">
-      <span class="dot"></span>
-      <span class="engine-text">Motor…</span>
-      <span class="switch" aria-hidden="true"><span></span></span>
-    </button>
-  </header>
-  <div id="engine-detail" class="engine-detail"></div>
-
   <main id="view"></main>
-
-  <template id="tpl-home">
-    <section class="card upload">
-      <h2>Încarcă o înregistrare</h2>
-      <form id="upload-form">
-        <label class="file">
-          <input type="file" name="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.opus,.flac,video/mp4" required>
-          <span class="file-label">Alege fișier audio</span>
-        </label>
-        <div class="row">
-          <label>Vorbitori
-            <select name="speakers">
-              <option value="0">Automat</option>
-              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-            </select>
-          </label>
-          <button type="submit" class="primary">Trimite</button>
-        </div>
-        <p class="hint">Din iPhone e mai simplu: Voice Memos → Share → scurtătura „Transcrie”.</p>
-        <progress class="upload-progress" max="1" value="0" hidden></progress>
-      </form>
-    </section>
-    <section>
-      <h2 class="list-title">Înregistrări</h2>
-      <ul id="jobs" class="jobs"></ul>
-    </section>
-  </template>
-
-  <template id="tpl-job">
-    <a href="/" class="back" data-link>‹ Toate înregistrările</a>
-    <h1 id="title" class="title" title="Apasă pentru a redenumi"></h1>
-    <p id="meta" class="meta"></p>
-    <section id="status" class="card status" hidden>
-      <p id="status-text"></p>
-      <progress id="status-progress" max="1" value="0"></progress>
-      <button id="status-start" type="button" class="primary" hidden>Pornește motorul</button>
-      <button id="status-retry" type="button" hidden>Reîncearcă</button>
-    </section>
-    <audio id="player" controls preload="metadata"></audio>
-    <div id="speakers" class="speakers"></div>
-    <div id="actions" class="actions" hidden>
-      <button id="act-copy" type="button">Copiază</button>
-      <button id="act-share" type="button" hidden>Partajează</button>
-      <a id="act-txt" class="button" download>Descarcă .txt</a>
-      <button id="act-more" type="button">Vorbitori greșiți?</button>
-    </div>
-    <section id="redo" class="card redo" hidden>
-      <p>Refac doar identificarea vorbitorilor (durează puțin, textul rămâne). Câți vorbitori sunt?</p>
-      <div class="row">
-        <select id="redo-n">
-          <option value="0">Automat</option>
-          <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
-          <option value="4">4</option><option value="5">5</option><option value="6">6</option>
-        </select>
-        <button id="redo-go" type="button" class="primary">Refă</button>
-      </div>
-    </section>
-    <article id="transcript" class="transcript"></article>
-    <button id="act-delete" type="button" class="danger">Șterge înregistrarea</button>
-  </template>
-
+  <input id="file-input" type="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.opus,.flac,video/mp4" hidden>
+  <audio id="player" preload="metadata" hidden></audio>
   <script src="/static/app.js"></script>
 </body>
 </html>

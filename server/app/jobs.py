@@ -151,6 +151,29 @@ class JobStore:
         return _read_json(self.dir(job_id) / "result.json")
 
 
+def speaker_map(segments: list[dict], duration: float, buckets: int = 48) -> list[list]:
+    """Rezumat compact „cine a vorbit când”: [[vorbitor, fracție], ...] pentru bara colorată din listă."""
+    if not segments or not duration:
+        return []
+    step = duration / buckets
+    cells: list[int] = []
+    for i in range(buckets):
+        lo, hi = i * step, (i + 1) * step
+        talk: dict[int, float] = {}
+        for seg in segments:
+            overlap = min(hi, seg["end"]) - max(lo, seg["start"])
+            if overlap > 0:
+                talk[seg["speaker"]] = talk.get(seg["speaker"], 0.0) + overlap
+        cells.append(max(talk, key=talk.get) if talk else (cells[-1] if cells else segments[0]["speaker"]))
+    runs: list[list] = []
+    for spk in cells:
+        if runs and runs[-1][0] == spk:
+            runs[-1][1] += 1
+        else:
+            runs.append([spk, 1])
+    return [[spk, round(n / buckets, 3)] for spk, n in runs]
+
+
 def speaker_name(meta: dict, idx: int) -> str:
     return meta.get("speaker_names", {}).get(str(idx)) or f"Speaker {idx + 1}"
 

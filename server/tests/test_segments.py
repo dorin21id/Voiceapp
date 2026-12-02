@@ -28,3 +28,14 @@ def test_long_pause_starts_new_paragraph_same_speaker():
 def test_no_turns_means_single_speaker():
     segs = build_segments([W(0, 1, " Doar"), W(1, 2, " eu.")], [])
     assert segs == [{"speaker": 0, "start": 0, "end": 2, "text": "Doar eu."}]
+
+
+def test_speaker_map_summarises_who_spoke_when():
+    from app.jobs import speaker_map
+
+    segs = [{"speaker": 0, "start": 0, "end": 30}, {"speaker": 1, "start": 30, "end": 45}, {"speaker": 0, "start": 45, "end": 60}]
+    m = speaker_map(segs, 60, buckets=12)
+    assert [s for s, _ in m] == [0, 1, 0]
+    assert abs(sum(f for _, f in m) - 1) < 0.01
+    assert m[0][1] == 0.5
+    assert speaker_map([], 60) == []

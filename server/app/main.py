@@ -42,6 +42,17 @@ def _rss_mb(pid: int) -> Optional[float]:
     return None
 
 
+def _total_ram_mb() -> Optional[float]:
+    try:
+        with open("/proc/meminfo") as f:
+            for line in f:
+                if line.startswith("MemTotal:"):
+                    return round(int(line.split()[1]) / 1024)
+    except OSError:
+        return None
+    return None
+
+
 class EngineManager:
     def __init__(self) -> None:
         self.proc: Optional[subprocess.Popen] = None
@@ -52,6 +63,9 @@ class EngineManager:
         return self.proc is not None and self.proc.poll() is None
 
     def status(self) -> dict:
+        return {**self._status(), "total_ram_mb": _total_ram_mb()}
+
+    def _status(self) -> dict:
         with self.lock:
             if not self.alive():
                 if self.proc is not None:  # motorul s-a oprit singur (inactivitate sau eroare)

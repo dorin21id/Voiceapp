@@ -15,7 +15,7 @@ import time
 from dataclasses import asdict
 
 from . import config
-from .jobs import DONE, ERROR, PROCESSING, JobStore, _write_json
+from .jobs import DONE, ERROR, PROCESSING, JobStore, _write_json, speaker_map
 
 log = logging.getLogger("engine")
 
@@ -80,7 +80,10 @@ def process_job(store: JobStore, job_id: str) -> None:
     speakers = sorted({s["speaker"] for s in segments})
     store.save_result(job_id, {"segments": segments, "speakers": speakers, "duration": duration})
     timings["total"] = round(time.time() - t0, 1)
-    store.update(job_id, status=DONE, stage="", progress=1.0, mode="full", timings=timings, duration=duration)
+    store.update(
+        job_id, status=DONE, stage="", progress=1.0, mode="full", timings=timings, duration=duration,
+        speaker_count=len(speakers), speaker_map=speaker_map(segments, duration),
+    )
     log.info("Job %s gata: %.0fs audio în %.0fs %s", job_id, duration, timings["total"], timings)
 
 
